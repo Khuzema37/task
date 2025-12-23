@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>ProTask | KQ Studioz</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+            rel="stylesheet" />
+	<link rel="stylesheet" href="style.css">
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+    </head>
+    <body>
+        <header>
+            <h1>ProTasker By KQ Studioz</h1>
+            <div class="header-controls">
+                <input type="file" id="jsonInput" style="display: none" accept=".json" onchange="importData(this)" />
+                <button class="btn-header" onclick="document.getElementById('jsonInput').click()">📥 Import</button>
+                <button class="btn-header btn-save-file" onclick="exportData()">💾 Export JSON</button>
+                <button class="btn-header" onclick="toggleTheme()">🌙 Theme</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="task-form">
+                <input
+                    type="text"
+                    id="taskInput"
+                    class="task-input"
+                    placeholder="Enter a new task..."
+                    onkeypress="handleEnter(event)"
+                />
+                <button class="add-btn" onclick="addTask()">+ Add Task</button>
+            </div>
+
+            <div class="tables-wrapper">
+                <div id="pendingContainer" class="table-container pending-box">
+                    <div class="table-header-row">
+                        <h2>⏳ Pending</h2>
+                        <button class="btn-img-dl" onclick="downloadAsImage('pendingContainer', 'pending_tasks.png')">
+                            📷 Save Image
+                        </button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 50px">ID</th>
+                                <th>Task</th>
+                                <th>Added</th>
+                                <th style="width: 140px">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendingTableBody"></tbody>
+                    </table>
+                    <div class="pagination" id="pendingPagination"></div>
+                </div>
+
+                <div id="completedContainer" class="table-container completed-box">
+                    <div class="table-header-row">
+                        <h2>✅ Completed</h2>
+                        <button
+                            class="btn-img-dl"
+                            onclick="downloadAsImage('completedContainer', 'completed_tasks.png')"
+                        >
+                            📷 Save Image
+                        </button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 50px">ID</th>
+                                <th>Task</th>
+                                <th>Completed</th>
+                                <th style="width: 50px">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="completedTableBody"></tbody>
+                    </table>
+                    <div class="pagination" id="completedPagination"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">Edit Task</div>
+                <input type="text" id="editTaskInput" class="task-input" placeholder="Update task description..." />
+                <input type="hidden" id="editTaskId" />
+                <div class="modal-footer">
+                    <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button class="btn-save" onclick="saveEdit()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+
+	<script src="script.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    </body>
+</html>
